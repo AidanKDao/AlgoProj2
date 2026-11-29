@@ -112,3 +112,13 @@ Every AI session that writes code, changes files, or gives substantial help adds
   - Suggested cleanup: remove commented-out old attempts and `raise` line, fix the "both sides are smaller" comment
 - Written by AI vs. student: Kien wrote all of pop; AI only reviewed and drew diagrams
 - Tests: check_project.py 3 of 8 pass (Parts 1, 2, 3), rules OK; extra edge cases OK (pop of single entry leaves len 0, equal priorities pop in push order, dict items)
+
+## 2026-11-26 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Opus 5.5 / Sonnet 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (explained only, AI made no edits)
+- What was done:
+  - Explained Part 7 difficulty, traced the failure table for "abab", and located Kien's earlier KMP work in ShelfSearch/shelfsearch.py
+  - Walked through the failure table and the scan step by step with traces and a fill-in-the-blanks outline
+- Written by AI vs. student: no code written by AI; Kien to write kmp_search (his ShelfSearch workshop code is only a reference to check against)
+- Tests: not run (Part 7 not written yet)
