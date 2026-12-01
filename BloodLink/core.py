@@ -375,7 +375,33 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+    # Step 1: Keep track of visited hospitals.
+    distances = {start: 0}
+
+    # Step 2: Create a queue and add the starting hospital.
+    queue = deque([start])
+
+    # Step 3: Continue while hospitals remain in the queue.
+    while queue:
+
+        current = queue.popleft()
+
+        # Step 4: Check every connected neighbor.
+        for neighbor, weight in graph.get(current, []):
+
+            # Step 5: Skip a blocked road in either direction.
+            if blocked_edge is not None:
+                if ((current, neighbor) == blocked_edge or
+                    (neighbor, current) == blocked_edge):
+                    continue
+
+            # Step 6: Visit neighbors we haven't seen.
+            if neighbor not in distances:
+
+                distances[neighbor] = distances[current] + 1
+                queue.append(neighbor)
+
+    return distances
 
 
 def dijkstra(graph, start):
@@ -386,7 +412,38 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+    # Step 1: Initialize distances and previous nodes.
+    dist = {start: 0}
+    prev = {start: None}
+
+    # Step 2: Create our priority queue.
+    heap = MinHeap()
+    heap.push(0, start)
+
+    # Step 3: Process hospitals by shortest distance.
+    while len(heap) > 0:
+
+        current_distance, current = heap.pop()
+
+        # Step 4: Ignore outdated entries.
+        if current_distance != dist[current]:
+            continue
+
+        # Step 5: Examine connected hospitals.
+        for neighbor, weight in graph.get(current, []):
+
+            new_distance = current_distance + weight
+
+            # Step 6: Check whether we found a shorter route.
+            if neighbor not in dist or new_distance < dist[neighbor]:
+
+                dist[neighbor] = new_distance
+                prev[neighbor] = current
+
+                # Step 7: Add the updated route to the heap.
+                heap.push(new_distance, neighbor)
+
+        return (dist, prev)
 
 
 def path_to(prev, target):
@@ -411,7 +468,59 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
+    # Step 1: Sort edges from cheapest to most expensive.
+    ordered_edges = merge_sort(edges, key=lambda edge: edge[2])
+
+    # Step 2: Initialize each node as its own component.
+    parent = {}
+    rank = {}
+
+    for node in nodes:
+        parent[node] = node
+        rank[node] = 0
+
+    # Step 3: Find the root of a node's component.
+    def find(node):
+
+        if parent[node] != node:
+            parent[node] = find(parent[node])
+
+        return parent[node]
+
+    # Step 4: Combine two different components.
+    def union(u, v):
+
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u == root_v:
+            return False
+
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+
+        return True
+
+    # Step 5: Build the minimum spanning tree.
+    tree_edges = []
+    total_cost = 0
+
+    for u, v, cost in ordered_edges:
+
+        if union(u, v):
+
+            tree_edges.append((u, v, cost))
+            total_cost += cost
+
+    # Step 6: Return the selected connections.
+    return (tree_edges, total_cost)
 
 
 # =====================================================================
