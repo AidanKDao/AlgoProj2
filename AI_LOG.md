@@ -122,3 +122,61 @@ Every AI session that writes code, changes files, or gives substantial help adds
   - Walked through the failure table and the scan step by step with traces and a fill-in-the-blanks outline
 - Written by AI vs. student: no code written by AI; Kien to write kmp_search (his ShelfSearch workshop code is only a reference to check against)
 - Tests: not run (Part 7 not written yet)
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Opus 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (reviewed only, AI made no edits)
+- What was done:
+  - Reviewed Kien's opening checks: empty pattern not handled, `text == None` check runs after `len(text)` (crash), suggested `is None`
+  - Gave a fill-in-the-blanks outline for the failure table and the scan, with a trace of "aaaa"/"aa"
+- Written by AI vs. student: no code written into core.py by AI; Kien to fill in the blanks
+- Tests: not run (Part 7 not finished yet)
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Opus 5.5
+- Parts / files touched: none (Part 7 explanation only)
+- What was done: explained how the scan uses the failure table, with traces for "ABABC", "AABAAA", "aaaa"/"aa" and the recall keyword "LOT A7731"
+- Written by AI vs. student: no code written by AI
+- Tests: not run
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Opus 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (reviewed only, AI made no edits)
+- What was done: reviewed Kien's failure table; found mixed variable names (`length` vs `matching_len`), wrong fallback index (`fail[i - 1]`), wrong stored value (`pattern_len`), missing empty-pattern check, scan not written yet
+- Written by AI vs. student: Kien wrote all code so far; AI only pointed out the bugs
+- Tests: not run (scan not written yet)
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Opus 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (reviewed only, AI made no edits)
+- What was done: re-reviewed Kien's fixes; empty-pattern check and failure table now correct (verified on ABAB, ABABC, AABAAA, AAAA, LOT A7731); scan and return still missing
+- Written by AI vs. student: Kien wrote all code; AI only reviewed
+- Tests: failure table checked on sample patterns; check_project.py not run (scan not written yet)
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Opus 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (reviewed only, AI made no edits)
+- What was done: reviewed Kien's scan; fallback loop correct; found `matches.append(text[:matched_upto])` appends a string instead of the start index, and unfinished `matched_upto =` is a syntax error that stops core.py from importing
+- Written by AI vs. student: Kien wrote all code; AI only reviewed
+- Tests: not run (core.py has a syntax error)
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Sonnet 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (reviewed only, AI made no edits)
+- What was done: re-reviewed Kien's scan; syntax error fixed and the fallback after a match is correct; `matches.append(text[i-pattern_len:i])` still appends a string slice (and an off-by-one one) instead of the start index
+- Written by AI vs. student: Kien wrote all code; AI only reviewed
+- Tests: check_project.py 3 of 8 pass, Part 7 fails on overlapping matches; kmp_search("aaaa","aa") returned ['', 'aa', 'aa'] instead of [0, 1, 2]
+
+## 2026-11-30 - Kien
+- Requested by: Kien
+- AI tool / model: Claude Code, Sonnet 5.5
+- Parts / files touched: Part 7 `kmp_search` in core.py (reviewed only, AI made no edits)
+- What was done: final review of Kien's kmp_search; start index fix is correct; verified overlapping matches, recall keyword search, empty/None/too-long cases; listed comment and spacing cleanups
+- Written by AI vs. student: Kien wrote all of kmp_search; AI only reviewed and gave hints
+- Tests: check_project.py 4 of 8 pass (Parts 1, 2, 3, 7), rules OK
