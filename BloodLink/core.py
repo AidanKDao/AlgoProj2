@@ -270,7 +270,29 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 4: greedy_select")
+    #Step 1: This will sort the items by value per weight and will help navigate ratio makes merge_sort put the highest ratio first
+    ordered = merge_sort(
+        items, 
+        key = lambda item: -(item["value"] / item["weight"])
+    )
+
+    #Step 2: This will initilize our results
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+
+    #step 3: This will check each item
+    for item in ordered:
+
+        #step 4: Takes the item if it fits
+        if total_weight + item["weight"] <= capacity:
+
+            chosen_ids.append(item["id"])
+            total_value += item["value"]
+            total_weight += item["weight"]
+
+    #step 5: Returns the results
+    return (chosen_ids, total_value, total_weight)
 
 
 # =====================================================================
@@ -288,8 +310,57 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
 
+    #step:1 This creates a table filled with zeros
+    best = []
+
+    for i in range(n + 1):
+        row = [0] * (capacity + 1)
+        best.append(row)
+
+    #step 2: This function fills the table
+    for i in range(1, n + 1):
+        weight = items[i - 1]["weight"]
+        value = items[i - 1]["value"]
+
+        for c in range (capacity + 1):
+
+            #option 1: skips the item
+            skip = best[i - 1][c]
+
+            #option 2: Takes the item, if it fits
+            take = 0
+
+            if weight <= c:
+                take = best[i - 1][c - weight] + value
+
+            #keep whichever option has a greater value
+            best[i][c] = max(skip, take)
+
+    #Step 3: Find which items were selected.
+    chosen_ids = []
+    total_weight = 0
+    c = capacity
+
+    for i in range(n, 0, -1):
+
+        if best[i][c] != best[i - 1][c]:
+
+            item = items[i - 1]
+
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+
+            c -= item["weight"]
+
+    #Step 4: Reverse to restore original item order.
+    chosen_ids.reverse()
+
+    #Step 5: Return the answer.
+    total_value = best[n][capacity]
+
+    return (chosen_ids, total_value, total_weight)
 
 # =====================================================================
 # PART 6 - Graphs                                           (Weeks 9-10)
