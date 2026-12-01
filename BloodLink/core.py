@@ -443,7 +443,7 @@ def dijkstra(graph, start):
                 # Step 7: Add the updated route to the heap.
                 heap.push(new_distance, neighbor)
 
-        return (dist, prev)
+    return (dist, prev)
 
 
 def path_to(prev, target):
