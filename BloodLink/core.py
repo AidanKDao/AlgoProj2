@@ -597,7 +597,22 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    if len(stops) == 0:
+        return ([start], 0)
+
+    best_order = None
+    best_cost = float("inf")
+
+    for arrangement in permutations(stops):
+        order = [start] + list(arrangement)
+        cost = tour_cost(order, dist)
+
+        if cost < best_cost:
+            best_cost = cost
+            best_order = order
+
+    return (best_order, best_cost)
+    # raise NotImplementedError("Part 8: tour_brute_force")
 
 
 def tour_heuristic(start, stops, dist):
@@ -609,7 +624,54 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    if len(stops) == 0:
+        return ([start], 0)
+
+    # Stage A: Nearest neighbor
+    unvisited = list(stops)
+    order = [start]
+    current = start
+
+    while len(unvisited) > 0:
+        closest = unvisited[0]
+        closest_cost = dist[current][closest]
+
+        for stop in unvisited[1:]:
+            cost = dist[current][stop]
+
+            if cost < closest_cost:
+                closest = stop
+                closest_cost = cost
+
+        order.append(closest)
+        unvisited.remove(closest)
+        current = closest
+
+    # Stage B: 2-opt improvement
+    improved = True
+
+    while improved:
+        improved = False
+        current_cost = tour_cost(order, dist)
+
+        for i in range(1, len(order) - 1):
+            for j in range(i + 1, len(order)):
+                # Reverse the section from i through j
+                new_order = (
+                    order[:i]
+                    + order[i:j + 1][::-1]
+                    + order[j + 1:]
+                )
+
+                new_cost = tour_cost(new_order, dist)
+
+                if new_cost < current_cost:
+                    order = new_order
+                    current_cost = new_cost
+                    improved = True
+
+    return (order, tour_cost(order, dist))
+    # raise NotImplementedError("Part 8: tour_heuristic")
 
 
 # =====================================================================
